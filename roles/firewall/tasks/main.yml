@@ -1,0 +1,29 @@
+---
+- name: Instalar UFW
+  apt:
+    name: ufw
+    state: present
+    update_cache: yes
+
+- name: Permitir SSH
+  ufw:
+    rule: allow
+    port: 22
+    proto: tcp
+
+- name: Permitir puerto de backend (ej. 8000)
+  ufw:
+    rule: allow
+    port: 8000
+    proto: tcp
+
+- name: Permitir PostgreSQL
+  ufw:
+    rule: allow
+    port: 5432
+    proto: tcp
+
+- name: Activar UFW
+  ufw:
+    state: enabled
+    policy: deny

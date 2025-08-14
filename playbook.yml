@@ -1,0 +1,14 @@
+---
+- name: Configurar servidor completo
+  hosts: backend
+  become: yes
+
+  roles:
+    - common
+    - firewall
+    - database
+    - backend
+
+  vars:
+    db_user: myappuser
+    db_password: supersecreto123

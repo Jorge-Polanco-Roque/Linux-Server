@@ -1,0 +1,5 @@
+---
+- name: Actualizar paquetes del sistema
+  apt:
+    update_cache: yes
+    upgrade: dist
